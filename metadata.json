@@ -1,0 +1,6 @@
+{
+  "name": "Strategic Growth Hub",
+  "description": "A premium, minimalist growth hub portfolio showcasing paid acquisition strategy, performance tracking metrics, and case studies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
