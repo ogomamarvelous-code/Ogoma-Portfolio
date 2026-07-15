@@ -10,6 +10,13 @@ import AdCreativeLookbook from "./components/AdCreativeLookbook";
 import pgrLogo from "../pgr_logo.jpg";
 import apexLogo from "../apex_logo.jpg";
 import hustlithimLogo from "../hustlithim_logo.jpg";
+import headerImage from "./assets/images/header_image.jpg";
+import pgrMetaAdScreenshot from "./assets/images/pgr_meta_ad_screenshot.png";
+import leadwayPropertyMetaAdScreenshot from "./assets/images/leadway_property_meta_ad_screenshot.jpg";
+import aboutMeImage2 from "./assets/images/about_me_image_2.jpg";
+import mssCert from "./assets/images/mss_cert.jpg";
+import kimbarretCert from "./assets/images/kimbarret_cert.jpg";
+import alephCert from "./assets/images/aleph_cert.jpg";
 
 function CountingNumber({ value }: { value: string }) {
   const [displayValue, setDisplayValue] = useState("0");
@@ -442,7 +449,7 @@ export default function App() {
 
             {/* Portrait Image */}
             <img 
-              src="/src/assets/images/header_image.jpg" 
+              src={headerImage} 
               alt="Ogoma Marvelous E. Professional Portrait" 
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover filter grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-95 transition-all duration-700 ease-out select-none pointer-events-none"
@@ -551,7 +558,7 @@ export default function App() {
                     {camp.id === "campaign-pgr" && (
                       <div className="absolute inset-0 w-full h-full">
                         <img 
-                          src="/src/assets/images/pgr_meta_ad_screenshot.png" 
+                          src={pgrMetaAdScreenshot} 
                           alt="PGR Meta Ad" 
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
@@ -562,7 +569,7 @@ export default function App() {
                     {camp.id === "campaign-leadway" && (
                       <div className="absolute inset-0 w-full h-full">
                         <img 
-                          src="/src/assets/images/leadway_property_meta_ad_screenshot.jpg" 
+                          src={leadwayPropertyMetaAdScreenshot} 
                           alt="Leadway Property Meta Ad" 
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
@@ -675,7 +682,7 @@ export default function App() {
             <div className="relative z-10 aspect-[3/4] w-full max-w-[340px] lg:max-w-none rounded-[16px] bg-[#1E2225]/80 border border-white/[0.05] overflow-hidden flex flex-col items-center justify-center group/portrait shadow-xl" id="portrait-placeholder-container">
               {/* Actual Professional Portrait Image */}
               <img 
-                src="/src/assets/images/about_me_image_2.jpg" 
+                src={aboutMeImage2} 
                 alt="Ogoma Marvelous E. Professional Portrait" 
                 referrerPolicy="no-referrer"
                 className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover/portrait:opacity-100 transition-all duration-700 ease-out select-none pointer-events-none"
@@ -785,7 +792,7 @@ export default function App() {
               <div className="p-4 pb-0">
                 <div className="aspect-[4/3] w-full rounded-[12px] overflow-hidden border border-white/[0.03] bg-neutral-950/40 relative">
                   <img 
-                    src="/src/assets/images/mss_cert.jpg" 
+                    src={mssCert} 
                     alt="Marketing and Structure School Certification" 
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover/cert:scale-[1.03] transition-transform duration-500 opacity-95 group-hover/cert:opacity-100"
@@ -834,7 +841,7 @@ export default function App() {
               <div className="p-4 pb-0">
                 <div className="aspect-[4/3] w-full rounded-[12px] overflow-hidden border border-white/[0.03] bg-neutral-950/40 relative">
                   <img 
-                    src="/src/assets/images/kimbarret_cert.jpg" 
+                    src={kimbarretCert} 
                     alt="Social Media Marketing Certificate" 
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover/cert:scale-[1.03] transition-transform duration-500 opacity-95 group-hover/cert:opacity-100"
@@ -883,7 +890,7 @@ export default function App() {
               <div className="p-4 pb-0">
                 <div className="aspect-[4/3] w-full rounded-[12px] overflow-hidden border border-white/[0.03] bg-neutral-950/40 relative">
                   <img 
-                    src="/src/assets/images/aleph_cert.jpg" 
+                    src={alephCert} 
                     alt="Digital Ads Expert Certificate" 
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover/cert:scale-[1.03] transition-transform duration-500 opacity-95 group-hover/cert:opacity-100"
