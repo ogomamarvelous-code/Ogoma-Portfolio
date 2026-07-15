@@ -236,52 +236,106 @@ export default function App() {
         </div>
       </header>
 
-      {/* Mobile Slide-down Overlay */}
+      {/* Mobile Right-side Off-canvas Navigation Drawer */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -50 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -50 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            style={{
-              position: 'fixed',
-              top: 0,
-              left: 0,
-              width: '100vw',
-              height: '100vh',
-              backgroundColor: '#0D0D0D',
-              zIndex: 99
-            }}
-            className="flex flex-col justify-center items-center"
-            id="mobile-overlay-menu"
-          >
-            <nav className="flex flex-col items-center gap-10" id="mobile-nav-links">
-              <a 
-                href="/casestudies.html"
-                className="font-syne font-bold text-[24px] text-[#B8CDDC] hover:text-[#F97316] transition-colors duration-300 tracking-wide"
-                id="mobile-link-work"
-              >
-                View Projects
-              </a>
-              <a 
-                href="#about-me"
-                onClick={(e) => handleNavClick(e, '#about-me')}
-                className="font-syne font-bold text-[24px] text-[#B8CDDC] hover:text-[#F97316] transition-colors duration-300 tracking-wide"
-                id="mobile-link-about"
-              >
-                About & Credentials
-              </a>
-              <a 
-                href="#contact"
-                onClick={(e) => handleNavClick(e, '#contact')}
-                className="font-syne font-bold text-[24px] text-[#B8CDDC] hover:text-[#F97316] transition-colors duration-300 tracking-wide"
-                id="mobile-link-contact"
-              >
-                Let's Talk
-              </a>
-            </nav>
-          </motion.div>
+          <>
+            {/* Backdrop Overlay */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 0.6 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="fixed inset-0 bg-black z-[110] cursor-pointer"
+              id="mobile-drawer-backdrop"
+            />
+
+            {/* Off-canvas Drawer Panel */}
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", damping: 25, stiffness: 220 }}
+              className="fixed top-0 right-0 h-screen w-[280px] sm:w-[320px] bg-[#0D0D0D] border-l border-neutral-900 shadow-2xl z-[120] flex flex-col justify-between p-8"
+              id="mobile-overlay-menu"
+            >
+              <div className="flex flex-col gap-12 mt-8">
+                {/* Drawer Header / Close button */}
+                <div className="flex items-center justify-between">
+                  <div>
+                    <span className="font-mono text-[20px] tracking-[0.2em] uppercase text-neutral-500">
+                      Menu Navigation
+                    </span>
+                    <div className="h-[1px] w-12 bg-[#F97316] mt-2" />
+                  </div>
+                  <button 
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="text-neutral-400 hover:text-white transition-colors duration-200 cursor-pointer focus:outline-none p-1"
+                    aria-label="Close menu"
+                  >
+                    <span className="text-xl font-light">✕</span>
+                  </button>
+                </div>
+
+                <nav className="flex flex-col gap-8" id="mobile-nav-links">
+                  <a 
+                    href="/casestudies.html"
+                    className="font-syne font-bold text-[15px] text-[#B8CDDC] hover:text-[#F97316] transition-colors duration-300 tracking-wide"
+                    id="mobile-link-work"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    View Projects
+                  </a>
+                  <a 
+                    href="#about-me"
+                    onClick={(e) => {
+                      handleNavClick(e, '#about-me');
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className="font-syne font-bold text-[15px] text-[#B8CDDC] hover:text-[#F97316] transition-colors duration-300 tracking-wide"
+                    id="mobile-link-about"
+                  >
+                    About & Credentials
+                  </a>
+                  <a 
+                    href="#contact"
+                    onClick={(e) => {
+                      handleNavClick(e, '#contact');
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className="font-syne font-bold text-[15px] text-[#B8CDDC] hover:text-[#F97316] transition-colors duration-300 tracking-wide"
+                    id="mobile-link-contact"
+                  >
+                    Let's Talk
+                  </a>
+                </nav>
+              </div>
+
+              {/* Drawer Footer */}
+              <div className="flex flex-col gap-4 border-t border-neutral-900/80 pt-6">
+                <span className="font-mono text-[9px] tracking-wider text-neutral-600 uppercase">
+                  Direct Line
+                </span>
+                <a 
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=ogomamarvelous@gmail.com" 
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-sans text-xs text-neutral-400 hover:text-white transition-colors duration-300"
+                >
+                  ogomamarvelous@gmail.com
+                </a>
+                <div className="flex items-center gap-4 mt-2">
+                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-neutral-400 hover:text-white transition-colors">
+                    <Linkedin className="w-4 h-4" />
+                  </a>
+                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-neutral-400 hover:text-white transition-colors">
+                    <Instagram className="w-4 h-4" />
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
 
@@ -624,7 +678,7 @@ export default function App() {
                 src="/src/assets/images/about_me_image_2.jpg" 
                 alt="Ogoma Marvelous E. Professional Portrait" 
                 referrerPolicy="no-referrer"
-                className="absolute inset-0 w-full h-full object-cover filter grayscale opacity-75 group-hover/portrait:grayscale-0 group-hover/portrait:opacity-95 transition-all duration-700 ease-out select-none pointer-events-none"
+                className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover/portrait:opacity-100 transition-all duration-700 ease-out select-none pointer-events-none"
                 id="about-portrait-image"
               />
 
@@ -734,7 +788,7 @@ export default function App() {
                     src="/src/assets/images/mss_cert.jpg" 
                     alt="Marketing and Structure School Certification" 
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover group-hover/cert:scale-[1.03] transition-transform duration-500 grayscale opacity-80 group-hover/cert:grayscale-0 group-hover/cert:opacity-100"
+                    className="w-full h-full object-cover group-hover/cert:scale-[1.03] transition-transform duration-500 opacity-95 group-hover/cert:opacity-100"
                   />
                   {/* Subtle inner dark vignette */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
@@ -751,7 +805,7 @@ export default function App() {
                     Marketing and Structure School
                   </h3>
                   <p className="font-sans text-[#A3A3A3] text-[13px] leading-relaxed font-light">
-                    Advanced business architecture, structural operational frameworks, and scale methodology for modern commerce ecosystems.
+                    Understanding the audience and their buyer profile, a deep lesson on how to conduct market research and craft offers that balance both audience expectations and the business's profit margin, and learning how to utilise the D&D Messaging formula to ensure buyers understand the marketing messages in 3 seconds.
                   </p>
                 </div>
 
@@ -783,7 +837,7 @@ export default function App() {
                     src="/src/assets/images/kimbarret_cert.jpg" 
                     alt="Social Media Marketing Certificate" 
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover group-hover/cert:scale-[1.03] transition-transform duration-500 grayscale opacity-80 group-hover/cert:grayscale-0 group-hover/cert:opacity-100"
+                    className="w-full h-full object-cover group-hover/cert:scale-[1.03] transition-transform duration-500 opacity-95 group-hover/cert:opacity-100"
                   />
                   {/* Subtle inner dark vignette */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
@@ -800,7 +854,7 @@ export default function App() {
                     Social Media Marketing Certificate
                   </h3>
                   <p className="font-sans text-[#A3A3A3] text-[13px] leading-relaxed font-light">
-                    Direct-response social media funnel design, high-converting copy frameworks, and global lead generation protocols.
+                    A deep dive into understanding copies and creatives that turn an audience into buyers with the right budget, learning how to utilise the YSV high-converting ad formula to create copies and creatives that speak to pain, and the potential outcome of the buyer's persona.
                   </p>
                 </div>
 
@@ -832,7 +886,7 @@ export default function App() {
                     src="/src/assets/images/aleph_cert.jpg" 
                     alt="Digital Ads Expert Certificate" 
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover group-hover/cert:scale-[1.03] transition-transform duration-500 grayscale opacity-80 group-hover/cert:grayscale-0 group-hover/cert:opacity-100"
+                    className="w-full h-full object-cover group-hover/cert:scale-[1.03] transition-transform duration-500 opacity-95 group-hover/cert:opacity-100"
                   />
                   {/* Subtle inner dark vignette */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
@@ -849,7 +903,7 @@ export default function App() {
                     Digital Ads Expert Certificate
                   </h3>
                   <p className="font-sans text-[#A3A3A3] text-[13px] leading-relaxed font-light">
-                    SaaS-tier advertising optimization, media buying at scale, cross-channel performance analytics, and retention logic.
+                    Learning how to run ads in multiple social media platforms, including Meta, X(formerly Twitter), LinkedIn and Snapchat, with a deep understanding of using the SMART framework for better budget allocation, CPA and ROAS expectation, and generally making informed media buying decisions, when to use each platform, for what purposes, what product or service and which buyer persona it best fits.
                   </p>
                 </div>
 
