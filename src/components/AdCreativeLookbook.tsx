@@ -2,6 +2,13 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
+import ecosip1 from "../../ecosip_1.png";
+import fashion from "../../fashion.png";
+import pgr1 from "../../Pgr_1.jpg";
+import pgr3 from "../../pgr_3.jpg";
+import forex1 from "../../forex_1.png";
+import pgr4 from "../../pgr_4.jpg";
+
 interface AdSlide {
   image: string;
   title: string;
@@ -15,32 +22,32 @@ export default function AdCreativeLookbook() {
 
   const adSlides: AdSlide[] = [
     {
-      image: "/ecosip_1.png",
+      image: ecosip1,
       title: "Ecosip Stainless Water Bottle",
       subline: "Healthy, BPA-free utility product card optimized for direct-to-consumer e-commerce scaling."
     },
     {
-      image: "/fashion.png",
+      image: fashion,
       title: "Foxes Vera Editorial Layout",
       subline: "Modern violet-themed conceptual graphic representing high-fashion streetwear collections."
     },
     {
-      image: "/Pgr_1.jpg",
+      image: pgr1,
       title: "PGR Travel Testimonials Grid",
       subline: "High-converting feedback layouts compiling successful visa acquisitions."
     },
     {
-      image: "/pgr_3.jpg",
+      image: pgr3,
       title: "PGR Travel Proof Ledger",
       subline: "Interactive visual proof of rapid visa delivery for target demographics."
     },
     {
-      image: "/forex_1.png",
+      image: forex1,
       title: "Forex Money Machine Course",
       subline: "High-intent promotional banner for smartphone-based trading masterclass and mentorship."
     },
     {
-      image: "/pgr_4.jpg",
+      image: pgr4,
       title: "PGR Travel Verified Feedback",
       subline: "Strategic trust builders designed to lower lead cost and convert fast."
     }
