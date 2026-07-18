@@ -20,7 +20,9 @@ import {
   Linkedin,
   Instagram,
   Facebook,
-  Mail
+  Mail,
+  ArrowRight,
+  ArrowDown
 } from "lucide-react";
 import "./index.css";
 import pgrMetaAdScreenshot from "./assets/images/pgr_meta_ad_screenshot.png";
@@ -870,6 +872,12 @@ export default function CaseStudiesApp() {
     desc: string;
   } | null>(null);
 
+  const [formSubmitted, setFormSubmitted] = useState(false);
+  const [formName, setFormName] = useState("");
+  const [formProjectType, setFormProjectType] = useState("");
+  const [selectedProjectType, setSelectedProjectType] = useState("Lead Gen");
+  const [customProjectType, setCustomProjectType] = useState("");
+
   React.useEffect(() => {
     if (window.location.hash) {
       const hash = window.location.hash;
@@ -908,7 +916,7 @@ export default function CaseStudiesApp() {
       <main className="max-w-7xl mx-auto px-6 py-12 md:py-20 relative">
         <div className="max-w-4xl mb-16 sm:mb-24">
           <h1 className="font-syne font-extrabold text-4xl sm:text-6xl md:text-7xl text-white tracking-tight leading-none mb-6">
-            Successful <span className="text-[#B8CDDC]">Campaign</span>
+            Successful <span className="text-[#B8CDDC]">Campaigns</span>
           </h1>
           <p className="font-sans text-neutral-400 text-sm sm:text-base md:text-lg font-light leading-relaxed max-w-2xl">
             A highly technical, transparent disclosure of direct-response analytics, ad-campaign architectures, and verified client evidence sheets.
@@ -1009,7 +1017,7 @@ export default function CaseStudiesApp() {
           </div>
 
           {/* VISUAL SYSTEM: HORIZONTAL PIPELINE DIAGRAM */}
-          <div className="relative mb-20 max-w-5xl mx-auto px-4">
+          <div className="hidden md:block relative mb-20 max-w-5xl mx-auto px-4">
             {/* Horizontal connection line for desktop */}
             <div className="absolute top-6 left-10 right-10 h-0.5 bg-gradient-to-r from-[#B8CDDC]/10 via-[#B8CDDC]/50 to-[#B8CDDC]/10 hidden md:block z-0" />
             
@@ -1017,7 +1025,7 @@ export default function CaseStudiesApp() {
               {pipelineStages.map((stage, idx) => (
                 <div key={idx} className="flex flex-col items-center text-center group">
                   {/* Vertical connector line for mobile view */}
-                  {idx < pipelineStages.length - 1 && (
+                  {idx < pipelineStages.length - 1 && idx !== 4 && (
                     <div className="absolute h-12 w-0.5 bg-[#B8CDDC]/20 md:hidden bottom-[-32px] left-1/2 transform -translate-x-1/2 z-0" />
                   )}
                   
@@ -1061,6 +1069,153 @@ export default function CaseStudiesApp() {
         </section>
 
       </main>
+
+      {/* 5. DUAL-PATH CONTACT ENGINE & TRUST BADGE MATTE */}
+      <div id="contact" className="scroll-mt-[100px]" />
+      <section className="relative z-10 w-full bg-[#0D0D0D] py-20 sm:py-28 border-t border-neutral-900/60" id="contact-section">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-16 sm:mb-24">
+          
+          {/* Column 1: WhatsApp Action Engine */}
+          <div className="space-y-6 relative" id="whatsapp-action-container">
+            {/* Ambient Glow 4: Contact bottom glow slightly below WhatsApp engine to anchor the bottom */}
+            <div className="ambient-orange-hue left-0 -bottom-24 opacity-80 pointer-events-none z-0" id="ambient-glow-contact" />
+            
+            <h2 className="font-syne font-extrabold text-[32px] sm:text-[44px] md:text-[48px] text-white tracking-tight leading-[1.1] relative z-10">
+              Let's Scale Your Brand.
+            </h2>
+            <p className="font-sans text-[#A3A3A3] text-sm sm:text-base leading-relaxed font-light max-w-md relative z-10">
+              Skip the back-and-forth emails. Tap below to launch a direct message and discuss your campaign goals with me immediately.
+            </p>
+            <div className="pt-2 relative z-10">
+              <a 
+                href="https://wa.me/2347064516902" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#B8CDDC] text-[#0D0D0D] hover:bg-white transition-all duration-300 font-syne font-extrabold uppercase tracking-widest text-[11px] sm:text-[12px] h-[52px] px-8 rounded-full shadow-lg"
+              >
+                <span>Contact me on WhatsApp</span>
+                <ArrowRight className="hidden lg:block w-4 h-4 transition-transform group-hover:translate-x-1" />
+                <ArrowDown className="block lg:hidden w-4 h-4 animate-bounce" />
+              </a>
+            </div>
+          </div>
+
+          {/* Column 2: Formal Inquiry / Direct Mail Link */}
+          <div className="bg-[#2a2c2f]/35 backdrop-blur-xl rounded-[16px] p-6 sm:p-8 border border-white/15 space-y-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]" id="formal-inquiry-box">
+            <div className="flex items-center justify-between">
+              <span className="font-syne font-extrabold uppercase tracking-[0.2em] text-[11px] text-[#B8CDDC]">
+                Formal Inquiry
+              </span>
+              <Mail className="w-4 h-4 text-[#B8CDDC]" />
+            </div>
+
+            {formSubmitted ? (
+              <motion.div 
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-[#0D0D0D]/40 backdrop-blur-md border border-white/10 rounded-xl p-6 text-center space-y-2"
+              >
+                <p className="font-syne font-extrabold text-white text-sm">Inquiry received.</p>
+                <p className="font-sans text-xs text-neutral-300">I'll get back to you shortly.</p>
+                <button 
+                  onClick={() => {
+                    setFormSubmitted(false);
+                    setFormName("");
+                    setFormProjectType("");
+                    setSelectedProjectType("Lead Gen");
+                    setCustomProjectType("");
+                  }}
+                  className="mt-3 font-sans text-[10px] uppercase tracking-wider text-[#B8CDDC] underline hover:text-white"
+                >
+                  Send another message
+                </button>
+              </motion.div>
+            ) : (
+              <form 
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const finalProjectType = selectedProjectType === "Other" ? customProjectType : selectedProjectType;
+                  if (formName.trim() && finalProjectType.trim()) {
+                    setFormProjectType(finalProjectType);
+                    setFormSubmitted(true);
+                    const firstLetter = finalProjectType.trim().charAt(0).toLowerCase();
+                    const article = ["a", "e", "i", "o", "u"].includes(firstLetter) ? "an" : "a";
+                    const prefilledMessage = `Hi Marvelous I am interested in your meta ads strategy and management service. It is ${article} ${finalProjectType} Project. What's your pricing like?`;
+                    const encodedMessage = encodeURIComponent(prefilledMessage);
+                    window.open(`https://wa.me/2347064516902?text=${encodedMessage}`, "_blank");
+                  }
+                }}
+                className="space-y-4"
+              >
+                <div className="flex flex-col space-y-1.5">
+                  <input 
+                    type="text"
+                    required
+                    placeholder="Your Name"
+                    value={formName}
+                    onChange={(e) => setFormName(e.target.value)}
+                    className="w-full bg-[#0D0D0D]/50 border border-white/10 rounded-lg p-3 text-sm text-white placeholder-neutral-400 focus:outline-none focus:border-[#B8CDDC] transition-colors"
+                  />
+                </div>
+                <div className="flex flex-col space-y-1.5">
+                  <select 
+                    value={selectedProjectType}
+                    onChange={(e) => setSelectedProjectType(e.target.value)}
+                    className="w-full bg-[#0D0D0D]/50 border border-white/10 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-[#B8CDDC] transition-colors appearance-none cursor-pointer"
+                    style={{
+                      backgroundImage: `url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8CDDC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e")`,
+                      backgroundRepeat: "no-repeat",
+                      backgroundPosition: "right 12px center",
+                      backgroundSize: "16px"
+                    }}
+                  >
+                    <option value="Lead Gen" className="bg-[#1E2225] text-white">Lead Gen</option>
+                    <option value="E-commerce" className="bg-[#1E2225] text-white">E-commerce</option>
+                    <option value="Scaling" className="bg-[#1E2225] text-white">Scaling</option>
+                    <option value="Automation" className="bg-[#1E2225] text-white">Automation</option>
+                    <option value="Other" className="bg-[#1E2225] text-white">Other</option>
+                  </select>
+                </div>
+
+                {selectedProjectType === "Other" && (
+                  <motion.div 
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    className="flex flex-col space-y-1.5"
+                  >
+                    <input 
+                      type="text"
+                      required
+                      placeholder="Specify your project type"
+                      value={customProjectType}
+                      onChange={(e) => setCustomProjectType(e.target.value)}
+                      className="w-full bg-[#0D0D0D]/50 border border-white/10 rounded-lg p-3 text-sm text-white placeholder-neutral-400 focus:outline-none focus:border-[#B8CDDC] transition-colors"
+                    />
+                  </motion.div>
+                )}
+
+                <button 
+                  type="submit"
+                  className="w-full bg-[#B8CDDC] hover:bg-white text-[#0D0D0D] py-3 rounded-lg text-xs font-syne uppercase tracking-widest font-extrabold transition-colors duration-300 shadow-md"
+                >
+                  Submit Inquiry
+                </button>
+              </form>
+            )}
+
+            <div className="border-t border-white/[0.04] pt-5 text-center flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
+              <span className="font-sans text-xs text-neutral-400">For Recruiters:</span>
+              <a 
+                href="mailto:ogomamarvelous@gmail.com" 
+                className="font-syne text-[14px] sm:text-[15px] text-white font-bold tracking-tight hover:text-[#B8CDDC] transition-colors underline decoration-white/20 hover:decoration-[#B8CDDC]"
+              >
+                ogomamarvelous@gmail.com
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
 
       {/* FOOTER */}
       <footer className="relative z-10 w-full bg-[#070707] border-t border-neutral-900/60 pt-16 pb-12 overflow-hidden" id="app-footer">
