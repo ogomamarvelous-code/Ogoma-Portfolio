@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ogoma-portfolio.vercel.app/sitemap.xml
