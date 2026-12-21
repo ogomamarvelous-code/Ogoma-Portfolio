@@ -125,7 +125,7 @@ const pgrAnalyticsSvg = `
   <rect x="20" y="270" width="360" height="110" fill="rgba(30, 34, 37, 0.6)" stroke="rgba(184, 205, 220, 0.1)" rx="6"/>
   <text x="40" y="295" fill="#B8CDDC" font-family="sans-serif" font-weight="bold" font-size="11">RETARGETING MULTIPLIER: 5.2x ROAS</text>
   <text x="40" y="315" fill="#A3A3A3" font-family="sans-serif" font-size="10">Prospecting CTR sustained at 2.41% over standard benchmark.</text>
-  <text x="40" y="330" fill="#A3A3A3" font-family="sans-serif" font-size="10">Targeting diaspora networks generated consistent low-friction sales.</text>
+  <text x="40" y="330" fill="#A3A3A3" font-family="sans-serif" font-size="10">Documented closed clients came from the ads.</text>
   <text x="40" y="355" fill="rgba(184, 205, 220, 0.5)" font-family="monospace" font-size="9">METADATA_ENGINE: STABLE // SCALE_LIMIT: UNRESTRICTED</text>
 </svg>
 `;
@@ -223,11 +223,11 @@ const leadwayAnalyticsSvg = `
   <!-- Sheets Pipeline Indicator -->
   <rect x="100" y="170" width="200" height="50" rx="6" fill="#1E2225" stroke="#F97316" stroke-width="1.5"/>
   <text x="120" y="190" fill="white" font-family="sans-serif" font-weight="bold" font-size="10">SHEETS FILTRATION ENGINE</text>
-  <text x="120" y="205" fill="#F97316" font-family="monospace" font-size="8">Filters duplicate spam // 50 Qualified Leads</text>
+  <text x="120" y="205" fill="#F97316" font-family="monospace" font-size="8">Filters duplicate spam // 59 Qualified Leads</text>
   
   <!-- Core Conversion Stat -->
   <circle cx="200" cy="300" r="45" fill="rgba(249, 115, 22, 0.1)" stroke="#F97316" stroke-width="2"/>
-  <text x="175" y="300" fill="white" font-family="sans-serif" font-weight="extrabold" font-size="16">₦2,379</text>
+  <text x="175" y="300" fill="white" font-family="sans-serif" font-weight="extrabold" font-size="16">₦2,373</text>
   <text x="172" y="315" fill="#B8CDDC" font-family="monospace" font-size="8">AVG COST PER LEAD</text>
 </svg>
 `;
@@ -508,13 +508,13 @@ const caseStudiesData: CaseStudy[] = [
     client: "PREDE GLOBAL RESOURCES (PGR)",
     industry: "Travel & Visa Acquisition",
     goal: "Simultaneously promote group travel and visa document preparation while scaling sales.",
-    strategy: "Designed a full-funnel Meta Ads system with separate prospecting, engagement, and retargeting workflows. Nurtured warm audiences through a structured 30-day retargeting sequence.",
+    strategy: "Ran Meta lead-generation campaigns from end of March to November 2026 for a travel agency / study abroad consultant. All documented closed clients came from the ads.",
     metrics: [
-      { value: "100,000+", label: "Reach" },
-      { value: "276,953", label: "Impressions" },
-      { value: "₦1M+", label: "Spend Managed" },
-      { value: "50", label: "Confirmed Sales" },
-      { value: "₦5M–₦15M", label: "Revenue Generated" }
+      { value: "₦2.2M", label: "Ad Spend Managed" },
+      { value: "Mar–Nov 2026", label: "Timeframe" },
+      { value: "16", label: "Closed Entries Documented" },
+      { value: "₦11.26M", label: "Fees Paid" },
+      { value: "5.1x", label: "Return on Ad Spend" }
     ],
     evidence: {
       analytics: {
@@ -526,14 +526,14 @@ const caseStudiesData: CaseStudy[] = [
       },
       creative: {
         title: "PGR Creative Preview",
-        description: "High-impact social graphics tailored to diaspora groups representing visa verification loops.",
+        description: "Creative for travel and study abroad lead generation.",
         svgMarkup: pgrCreativeSvg,
         srcPath: "pgr-creative.png",
         image: pgr2Image
       },
       proof: {
         title: "PGR Client Proof",
-        description: "Transaction verification ledger mapping out completed ₦450k and ₦1.2M visa preparation payouts.",
+        description: "Client records documenting closed study abroad, investment and SOP clients from the ads.",
         svgMarkup: pgrProofSvg,
         srcPath: "pgr-proof.png",
         image: pgrTestimonialImage
@@ -544,18 +544,19 @@ const caseStudiesData: CaseStudy[] = [
     id: "leadway",
     client: "LEADWAY PROPERTY DEV. & INTERIORS",
     industry: "Real Estate & Interior Design",
-    goal: "Attract high-intent local and diaspora property buyers while optimizing lead generation loops.",
-    strategy: "Built a Meta Ads system using Campaign Budget Optimization (CBO) targeting UK and Canada diaspora networks, paired with a Google Sheets validation pipeline to filter quality leads.",
+    goal: "Attract high-intent property buyers in Nigeria and build a qualified sales pipeline.",
+    strategy: "Budget ₦200,000, actual spend ₦140,000 over 2 weeks using Meta lead forms. UK/Canada diaspora targeting was tested first and produced no results, so I pivoted to Abia State and Lagos. I tested problem/pain, FOMO, founder story and direct offer angles; founder story won.",
     metrics: [
-      { value: "12,358", label: "Reach" },
-      { value: "50", label: "Qualified Leads" },
-      { value: "₦2,379", label: "Average CPL" },
-      { value: "6 Active", label: "Converted Clients" }
+      { value: "₦140,000", label: "Ad Spend (2 Weeks)" },
+      { value: "59", label: "Qualified Leads" },
+      { value: "₦2,373", label: "Average CPL" },
+      { value: "6", label: "Pipeline Prospects" },
+      { value: "₦9M", label: "Pipeline Value" }
     ],
     evidence: {
       analytics: {
         title: "Leadway Conversion Funnel",
-        description: "Geotargeted user logs verifying CBO reach over UK and Canada networks with a zero-leak pipeline.",
+        description: "Meta lead-form campaign results for Abia State and Lagos after the diaspora test was stopped.",
         svgMarkup: leadwayAnalyticsSvg,
         srcPath: "leadway-analytics.png",
         image: leadwayCaseImage
@@ -581,13 +582,12 @@ const caseStudiesData: CaseStudy[] = [
     client: "HUSTLITHIM",
     industry: "Digital Education & Community Building",
     goal: "Establish a brand from scratch, launch the YouTube Automator Starter Pack, and scale to high-ticket programs.",
-    strategy: "Deployed a full-funnel TOFU/MOFU/BOFU ecosystem utilizing Instagram profile views and lead ads, using a low-ticket entry point to seamlessly upsell the flagship ₦50,000 course.",
+    strategy: "Audience-building campaign using Instagram profile views and lead ads over 30 days. Presented as audience building, with no revenue claim.",
     metrics: [
       { value: "36,469", label: "Reach" },
       { value: "150+", label: "Audience Built" },
       { value: "₦139,505", label: "Ad Spend Managed" },
-      { value: "10", label: "Entry Sales" },
-      { value: "5", label: "Mid-Funnel Community Sales" }
+      { value: "30 Days", label: "Timeframe" }
     ],
     evidence: {
       analytics: {
@@ -606,7 +606,7 @@ const caseStudiesData: CaseStudy[] = [
       },
       proof: {
         title: "Hustlithim Client Proof",
-        description: "Live community dashboards mapping out multiple verified ₦50,000 transaction receipts.",
+        description: "Community growth evidence from the 30-day audience-building campaign.",
         svgMarkup: hustlithimProofSvg,
         srcPath: "hustlithim-proof.png",
         image: hustlithimTestimonialImage
@@ -623,7 +623,7 @@ const caseStudiesData: CaseStudy[] = [
       { value: "2.63%", label: "Click-Through Rate" },
       { value: "235", label: "Link Clicks" },
       { value: "~₦15", label: "Cost Per Result" },
-      { value: "₦3.5M", label: "First-Week Revenue" }
+      { value: "₦2.5M", label: "Client Revenue" }
     ],
     evidence: {
       analytics: {
@@ -642,7 +642,7 @@ const caseStudiesData: CaseStudy[] = [
       },
       proof: {
         title: "Apex Client Proof",
-        description: "Audited bank statements documenting ₦3.5M in direct client community sales in week 1.",
+        description: "Client revenue evidence documenting ₦2.5M generated.",
         svgMarkup: apexProofSvg,
         srcPath: "apex-proof.png",
         image: apexTestimonialImage

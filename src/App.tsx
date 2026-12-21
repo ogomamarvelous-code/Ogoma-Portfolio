@@ -139,9 +139,9 @@ export default function App() {
 
 
   const metrics = [
-    { value: "₦14M+", label: "Tracked Revenue" },
-    { value: "250K+", label: "Targeted Reach" },
-    { value: "150+", label: "Qualified Leads" },
+    { value: "₦17M+", label: "Client Revenue/Fees" },
+    { value: "₦9M", label: "Sales Pipeline" },
+    { value: "59", label: "Leadway Qualified Leads" },
     { value: "4+", label: "Industries Served" },
   ];
 
@@ -152,10 +152,10 @@ export default function App() {
       subtitle: "Meta ad",
       goal: "Generate high-intent travel inquiries",
       metrics: [
-        { value: "93.2K+", label: "Audience Reach" },
-        { value: "20", label: "Direct Sales" }
+        { value: "₦2.2M", label: "Ad Spend (Mar–Nov 2026)" },
+        { value: "16", label: "Closed Entries Documented" }
       ],
-      highlight: "RESULT: ₦5M – ₦9.2M Revenue Generated",
+      highlight: "RESULT: ₦11.26M Fees Paid — approx. 5.1x Return on Ad Spend",
     },
     {
       id: "campaign-leadway",
@@ -163,10 +163,10 @@ export default function App() {
       subtitle: "Sleek Instagram",
       goal: "Secure qualified real estate investors",
       metrics: [
-        { value: "50", label: "Qualified Leads" },
-        { value: "6", label: "Converted Clients" }
+        { value: "59", label: "Qualified Leads" },
+        { value: "6", label: "Pipeline Prospects" }
       ],
-      highlight: "RESULT: Cost Per Lead kept under ₦2,379",
+      highlight: "RESULT: ₦2,373 CPL — ₦9M Sales Pipeline",
     },
 
   ];
